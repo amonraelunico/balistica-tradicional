@@ -1,4 +1,5 @@
 {
+  "id": "/balistica-tradicional/",
   "name": "Balística Recurvo Pro",
   "short_name": "Balística Pro",
   "description": "Calculadora balística de precisión para tiro con arco recurvo y tradicional: Spine dinámico, Point-On y GAP.",
@@ -11,9 +12,9 @@
   "icons": [
     {
       "src": "./icon.svg",
-      "sizes": "any",
+      "sizes": "192x192 512x512 any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
