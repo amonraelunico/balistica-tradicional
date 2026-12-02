@@ -1,4 +1,4 @@
-const CACHE_NAME = 'balistica-recurvo-pro-v2';
+const CACHE_NAME = 'balistica-recurvo-pro-v3';
 const ASSETS = [
   './',
   './index.html',
