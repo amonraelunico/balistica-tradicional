@@ -3,7 +3,7 @@ const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon.svg'
+  './icono_app_diana.svg'
 ];
 
 self.addEventListener('install', (event) => {
