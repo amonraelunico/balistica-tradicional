@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="Calculadora balística de precisión para tiro con arco recurvo y tradicional: Spine dinámico, Point-On, tabla de GAPs y exportación PDF." />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./icono_app_diana.svg" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <title>Balística Recurvo Pro — Ajuste de Flechas y GAP</title>
 
   <!-- Tailwind CSS -->
@@ -414,17 +414,21 @@
         <!-- Bloque C: Geometría de Anclaje Ojo-Culatín -->
         <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200 mb-4">
           <h3 class="text-xs font-bold uppercase tracking-wider text-amber-900 mb-2">Geometría de Puntería (En Anclaje Completo)</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="fl-ojo-vert" class="block text-xs font-semibold text-slate-800 mb-1">Dist. vertical ojo a eje culatín [cm]</label>
               <input type="text" inputmode="decimal" id="fl-ojo-vert" class="calc-input w-full p-2.5 rounded-xl border border-amber-300 bg-white font-bold text-slate-900" />
             </div>
             <div>
-              <label for="fl-ojo-horiz" class="block text-xs font-semibold text-slate-800 mb-1">Retraso horizontal culatín respecto pupila [cm]</label>
+              <label for="fl-ojo-horiz" class="block text-xs font-semibold text-slate-800 mb-1">Retraso horiz. culatín vs pupila [cm]</label>
               <div class="flex gap-1.5">
                 <button type="button" onclick="toggleSign('fl-ojo-horiz')" title="Cambiar signo +/-" class="no-print px-3 rounded-xl border border-amber-300 bg-amber-100/70 hover:bg-amber-200 active:scale-95 font-extrabold text-amber-950 text-sm">±</button>
                 <input type="text" inputmode="decimal" id="fl-ojo-horiz" class="calc-input w-full p-2.5 rounded-xl border border-amber-300 bg-white font-bold text-slate-900" />
               </div>
+            </div>
+            <div>
+              <label for="fl-punta-visible" class="block text-xs font-semibold text-slate-800 mb-1">Punta visible por delante tubo [mm]</label>
+              <input type="text" inputmode="decimal" id="fl-punta-visible" placeholder="0" class="calc-input w-full p-2.5 rounded-xl border border-amber-300 bg-white font-bold text-slate-900" />
             </div>
           </div>
         </div>
@@ -658,6 +662,7 @@
           pesoRealManual: '',
           distVertOjoCulatin: 5.50,
           distHorizOjoCulatin: 0.00,
+          longPuntaVisibleMm: 0.0,
           distVariable: 28.0
         }
       },
@@ -688,6 +693,7 @@
           pesoRealManual: '',
           distVertOjoCulatin: 5.50,
           distHorizOjoCulatin: 0.00,
+          longPuntaVisibleMm: 0.0,
           distVariable: 26.49
         }
       }
@@ -880,6 +886,7 @@
           pesoRealManual: pesoRealRaw === '' ? '' : parseFloat(pesoRealRaw),
           distVertOjoCulatin: valNum('fl-ojo-vert', 5.5),
           distHorizOjoCulatin: valNum('fl-ojo-horiz', 0),
+          longPuntaVisibleMm: valNum('fl-punta-visible', 0),
           distVariable: valNum('gap-var-dist', 28)
         }
       };
@@ -979,7 +986,10 @@
       const retencionAero = pesoEfectivo > 0 ? (1 - ((flecha.odFlecha / pesoEfectivo) * 0.34)) : 0.99;
 
       // 4. Cálculo exacto de Point-On (Rasante C34) mediante relajación iterativa convergente
-      const longEfectivaM = (flecha.longAMOCm - flecha.distHorizOjoCulatin) / 100;
+      // Incluye la longitud visible de la punta que sobresale del tubo (mm -> cm)
+      const longPuntaCm = (flecha.longPuntaVisibleMm || 0) / 10;
+      const baseVisualCm = flecha.longAMOCm + longPuntaCm - flecha.distHorizOjoCulatin;
+      const longEfectivaM = baseVisualCm / 100;
       const hOjoM = flecha.distVertOjoCulatin / 100;
       let pointOnM = 0;
 
@@ -993,10 +1003,9 @@
       }
 
       // 5. Función de GAP en cm a cualquier distancia D (metros)
-      // GAP = ((D * (C32 / (C6 - C33)) * 100) - (0.5 * 9.81 * ((D / (C25 * 0.3048 * (C30 ^ D))) ^ 2) * 100)) * -1
       const calcularGapCm = (distM) => {
         if (distM <= 0 || longEfectivaM <= 0 || velMS <= 0) return 0;
-        const lineaMiraCm = distM * (flecha.distVertOjoCulatin / (flecha.longAMOCm - flecha.distHorizOjoCulatin)) * 100;
+        const lineaMiraCm = distM * (flecha.distVertOjoCulatin / baseVisualCm) * 100;
         const velMedia = velMS * Math.pow(retencionAero, distM);
         const tiempoVuelo = distM / velMedia;
         const caidaGravedadCm = 0.5 * 9.81 * Math.pow(tiempoVuelo, 2) * 100;
@@ -1271,6 +1280,7 @@
       document.getElementById('fl-peso-real').value = prof.flecha.pesoRealManual ?? '';
       document.getElementById('fl-ojo-vert').value = prof.flecha.distVertOjoCulatin;
       document.getElementById('fl-ojo-horiz').value = prof.flecha.distHorizOjoCulatin;
+      document.getElementById('fl-punta-visible').value = prof.flecha.longPuntaVisibleMm ?? 0;
       document.getElementById('gap-var-dist').value = prof.flecha.distVariable ?? 18;
 
       guardarPerfilesStorage();
