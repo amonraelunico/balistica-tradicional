@@ -466,6 +466,25 @@
               <input type="text" inputmode="decimal" id="arco-factor-rend" oninput="document.getElementById('uukha-preset').value='custom'" class="calc-input w-full p-2.5 rounded-xl border border-slate-300 bg-red-50/40 font-bold text-slate-900 focus:ring-2 focus:ring-blue-500" />
             </div>
           </div>
+
+          <div class="sm:col-span-2 p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <label for="arco-boton-preset" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+              Regulación Apoyo / Botón de Presión (solo afecta al Spine, no a velocidad/GAP)
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <select id="arco-boton-preset" onchange="aplicarPresetBoton()" class="sm:col-span-2 w-full p-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500">
+                <option value="0">Tapete rígido / Botón tensión media (0,0 lb eq.)</option>
+                <option value="-1.25">Hoyt Super Rest — aleta plástico flexible (-1,25 lb eq.)</option>
+                <option value="-1.5">Botón de presión — muelle blando (-1,5 lb eq.)</option>
+                <option value="1.5">Botón de presión — muelle duro (+1,5 lb eq.)</option>
+                <option value="custom">-- Personalizado (Manual) --</option>
+              </select>
+              <div class="flex gap-1.5">
+                <button type="button" onclick="toggleSign('arco-coef-boton'); document.getElementById('arco-boton-preset').value='custom';" title="Cambiar signo +/-" class="no-print px-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-200 active:scale-95 font-extrabold text-slate-700 text-sm">±</button>
+                <input type="text" inputmode="decimal" id="arco-coef-boton" value="0" oninput="document.getElementById('arco-boton-preset').value='custom'" class="calc-input w-full p-2.5 rounded-xl border border-slate-300 bg-white font-bold text-slate-900 focus:ring-2 focus:ring-blue-500" />
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- Resultados intermedios de Hoja ARCO -->
@@ -801,6 +820,8 @@
           aperturaAMO: 28.5,
           distCuerdaApoyo: 0.0,
           factorRendimiento: 2.7,
+          coefBoton: 0.0,
+          presetBoton: '0',
           presetPalas: '2.7',
           silenciadores: false
         },
@@ -832,6 +853,8 @@
           aperturaAMO: 27.0,
           distCuerdaApoyo: 0.0,
           factorRendimiento: 3.5,
+          coefBoton: 0.0,
+          presetBoton: '0',
           presetPalas: '3.5',
           silenciadores: false
         },
@@ -1028,6 +1051,13 @@
       }
     }
 
+    function aplicarPresetBoton() {
+      const sel = document.getElementById('arco-boton-preset').value;
+      if (sel === 'custom') return;
+      document.getElementById('arco-coef-boton').value = parseFloat(sel).toString();
+      recalcularTodo();
+    }
+
     // Leer todos los campos actuales del formulario (aceptando coma o punto decimal)
     function parseLocaleFloat(raw, def = 0) {
       if (raw === null || raw === undefined) return def;
@@ -1066,6 +1096,8 @@
           aperturaAMO: valNum('arco-apertura-amo', 28.5),
           distCuerdaApoyo: valNum('arco-cuerda-apoyo', 0),
           factorRendimiento: valNum('arco-factor-rend', 2.7),
+          coefBoton: valNum('arco-coef-boton', 0),
+          presetBoton: document.getElementById('arco-boton-preset').value,
           presetPalas: document.getElementById('uukha-preset').value,
           silenciadores: document.getElementById('silenciadores-check').checked
         },
@@ -1104,9 +1136,10 @@
       // Desplazamiento lateral eje flecha (C11) = (FLECHA!C4 / 2) - C8
       const despLateralEje = (flecha.odFlecha / 2) - arco.distCuerdaApoyo;
 
-      // Potencia efectiva ajustada (C12) = C10 + C9 - ((C11 - 2.5) * 1.5)
+      // Potencia efectiva ajustada para Spine (incluye rigidez apoyo/botón sin alterar velocidad ni GAP)
       const potEfectivaAjustada = potRealDedos
         + arco.factorRendimiento
+        + (arco.coefBoton || 0)
         - ((despLateralEje - 2.5) * 1.5);
 
       // Spine requerido por el arco (C13) = 23000 / C12
@@ -1460,6 +1493,8 @@
       document.getElementById('arco-apertura-amo').value = prof.arco.aperturaAMO;
       document.getElementById('arco-cuerda-apoyo').value = prof.arco.distCuerdaApoyo;
       document.getElementById('arco-factor-rend').value = prof.arco.factorRendimiento;
+      document.getElementById('arco-coef-boton').value = prof.arco.coefBoton ?? 0;
+      document.getElementById('arco-boton-preset').value = prof.arco.presetBoton ?? '0';
       document.getElementById('uukha-preset').value = prof.arco.presetPalas || 'custom';
       document.getElementById('silenciadores-check').checked = !!prof.arco.silenciadores;
 
