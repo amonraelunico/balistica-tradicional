@@ -740,42 +740,104 @@
     </section>
 
     <!-- =========================================================
-         PESTAÑA 4: GESTIÓN DE PERFILES GUARDADOS (OFFLINE)
+         PESTAÑA 4: GESTIÓN DE PERFILES (SETUPS, ARCOS Y FLECHAS)
          ========================================================= -->
     <section id="panel-perfiles" class="tab-panel hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 no-print">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3 mb-4">
         <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">4. Mis Perfiles de Arco y Flecha</h2>
-          <p class="text-xs text-slate-500">Guardados localmente en este dispositivo (100 % offline)</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">4. Biblioteca y Perfiles (Offline)</h2>
+          <p class="text-xs text-slate-500">Gestiona por separado tus Arcos, tus Flechas y sus Uniones (Setups)</p>
         </div>
       </div>
 
-      <!-- Formulario para guardar / actualizar perfil -->
-      <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-5">
-        <label for="profile-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
-          Nombre del perfil actual
-        </label>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input type="text" id="profile-name-input" placeholder="Ej: Ramón - Spiderbows + Fatboy 500" class="flex-1 p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500" />
-          <div class="flex gap-2">
-            <button onclick="guardarActualizarPerfil(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
-              Actualizar Actual
-            </button>
-            <button onclick="guardarActualizarPerfil(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
-              + Guardar Nuevo
-            </button>
+      <!-- Sub-pestañas internas de Perfiles -->
+      <div class="grid grid-cols-3 gap-2 mb-5">
+        <button type="button" id="subtab-btn-setups" onclick="switchProfileSubTab('setups')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-blue-600 bg-blue-50 text-blue-700 transition">
+          Setups (<span id="count-setups">0</span>)
+        </button>
+        <button type="button" id="subtab-btn-arcos" onclick="switchProfileSubTab('arcos')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+          Arcos (<span id="count-arcos">0</span>)
+        </button>
+        <button type="button" id="subtab-btn-flechas" onclick="switchProfileSubTab('flechas')" class="py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition">
+          Flechas (<span id="count-flechas">0</span>)
+        </button>
+      </div>
+
+      <!-- SUBPANEL A: SETUPS (UNIONES ARCO + FLECHA) -->
+      <div id="subpanel-setups">
+        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 mb-5">
+          <label for="profile-name-input" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">
+            Guardar unión actual (Arco + Flecha + Puntería)
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="profile-name-input" placeholder="Ej: Ramón - Spiderbows + Legacy 600" class="flex-1 p-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500" />
+            <div class="flex gap-2">
+              <button onclick="guardarActualizarPerfil(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+                Actualizar Setup
+              </button>
+              <button onclick="guardarActualizarPerfil(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+                + Guardar Nuevo
+              </button>
+            </div>
           </div>
         </div>
+
+        <div id="profiles-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          <!-- Tarjetas de Setups generadas por JS -->
+        </div>
       </div>
 
-      <!-- Lista de perfiles -->
-      <div id="profiles-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
-        <!-- Tarjetas generadas por JS -->
+      <!-- SUBPANEL B: BIBLIOTECA DE ARCOS -->
+      <div id="subpanel-arcos" class="hidden">
+        <div class="p-4 rounded-xl bg-blue-50/60 border border-blue-200 mb-5">
+          <label for="bow-name-input" class="block text-xs font-bold uppercase tracking-wider text-blue-900 mb-1.5">
+            Guardar datos actuales de la pestaña "1. Arco"
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="bow-name-input" placeholder="Ej: Spiderbows Condor 30lb + Uukha Sx50" class="flex-1 p-2.5 rounded-xl border border-blue-300 bg-white text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-blue-500" />
+            <div class="flex gap-2">
+              <button onclick="guardarArco(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+                Actualizar Arco
+              </button>
+              <button onclick="guardarArco(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+                + Nuevo Arco
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="arcos-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          <!-- Tarjetas de Arcos generadas por JS -->
+        </div>
+      </div>
+
+      <!-- SUBPANEL C: BIBLIOTECA DE FLECHAS -->
+      <div id="subpanel-flechas" class="hidden">
+        <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200 mb-5">
+          <label for="arrow-name-input" class="block text-xs font-bold uppercase tracking-wider text-amber-900 mb-1.5">
+            Guardar datos actuales de la pestaña "2. Flecha"
+          </label>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="arrow-name-input" placeholder="Ej: Easton Legacy 5mm 600 (100gr)" class="flex-1 p-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-slate-900 focus:ring-2 focus:ring-amber-500" />
+            <div class="flex gap-2">
+              <button onclick="guardarFlecha(false)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold transition">
+                Actualizar Flecha
+              </button>
+              <button onclick="guardarFlecha(true)" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+                + Nueva Flecha
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="flechas-list" class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-6">
+          <!-- Tarjetas de Flechas generadas por JS -->
+        </div>
       </div>
 
       <!-- Copia de seguridad JSON -->
       <div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <p class="text-xs text-slate-500">Exporta o restaura tus configuraciones entre móvil y ordenador:</p>
+        <p class="text-xs text-slate-500">Exporta o restaura tus Setups, Arcos y Flechas entre móvil y ordenador:</p>
         <div class="flex gap-2">
           <button onclick="exportarJSON()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
             Exportar Backup JSON
@@ -807,6 +869,7 @@
 
     const STORAGE_KEY = 'balistica_recurvo_pro_profiles_v1';
     const ACTIVE_ID_KEY = 'balistica_recurvo_pro_active_id_v1';
+    const LIBRARY_KEY = 'balistica_recurvo_pro_library_v2';
 
     // Perfiles iniciales pre-cargados (Ramón y Carmen)
     const DEFAULT_PROFILES = [
@@ -880,6 +943,10 @@
 
     let profiles = [];
     let activeProfileId = '';
+    let bowProfiles = [];
+    let arrowProfiles = [];
+    let activeBowId = '';
+    let activeArrowId = '';
 
     // Formateador numérico estilo español (coma decimal)
     function fmt(num, dec = 2) {
@@ -1122,328 +1189,23 @@
     }
 
     // =========================================================================
-    // MOTOR DE CÁLCULO BALÍSTICO (EXACTO AL EXCEL DE RAMÓN)
+    // GESTIÓN DE PERFILES (SETUPS, ARCOS Y FLECHAS) EN LOCALSTORAGE + JSON
     // =========================================================================
-    function calcularBalistica(data) {
-      const { arco, flecha } = data;
-
-      // 1. Hoja ARCO
-      // Potencia real en dedos (C10) = C4 + ((C5 - C6) * 1) + ((C7 - 28) * 2.5)
-      const potRealDedos = arco.potMarcada
-        + ((arco.longRefPalas - arco.longArcoReal) * 1)
-        + ((arco.aperturaAMO - 28) * 2.5);
-
-      // Desplazamiento lateral eje flecha (C11) = (FLECHA!C4 / 2) - C8
-      const despLateralEje = (flecha.odFlecha / 2) - arco.distCuerdaApoyo;
-
-      // Potencia efectiva ajustada para Spine (incluye rigidez apoyo/botón sin alterar velocidad ni GAP)
-      const potEfectivaAjustada = potRealDedos
-        + arco.factorRendimiento
-        + (arco.coefBoton || 0)
-        - ((despLateralEje - 2.5) * 1.5);
-
-      // Spine requerido por el arco (C13) = 23000 / C12
-      const spineRequeridoArco = potEfectivaAjustada > 0 ? (23000 / potEfectivaAjustada) : 0;
-
-      // 2. Hoja FLECHAS: Masas y Longitudes
-      const pesoDelantero = flecha.pesoPunta + flecha.pesoInsert; // C10
-      const pesoTrasero = flecha.pesoPin + flecha.pesoCulatin + flecha.pesoPlumas; // C14
-      const longTuboPulg = flecha.longTuboCm / 2.54; // C15
-      const longAMOPulg = flecha.longAMOCm / 2.54; // C16
-
-      // Peso total teórico (C17) = (C15 * C7) + C10 + C14
-      const pesoTotalTeorico = (longTuboPulg * flecha.gpi) + pesoDelantero + pesoTrasero;
-
-      // Peso efectivo para balística (C19)
-      const pesoEfectivo = (flecha.pesoRealManual !== '' && !isNaN(flecha.pesoRealManual) && flecha.pesoRealManual > 0)
-        ? flecha.pesoRealManual
-        : pesoTotalTeorico;
-
-      // Spine Dinámico Flecha (C20) = C3 + ((C16 - 28) * 28) + ((C10 - 100) * 0.82) - ((C14 - 15) * 0.45)
-      const spineDinamicoFlecha = flecha.spineEstatico
-        + ((longAMOPulg - 28) * 28)
-        + ((pesoDelantero - 100) * 0.82)
-        - ((pesoTrasero - 15) * 0.45);
-
-      // FOC estimado (C21 %) = (((C10 * (C16 - 0.5)) + ((C15 * C7) * (C16 / 2)) + (C14 * 0.5)) / C17 - (C16 / 2)) / C16 * 100
-      let focPorcentaje = 0;
-      if (pesoTotalTeorico > 0 && longAMOPulg > 0) {
-        const centroGravedadPulg = (
-          (pesoDelantero * (longAMOPulg - 0.5)) +
-          ((longTuboPulg * flecha.gpi) * (longAMOPulg / 2)) +
-          (pesoTrasero * 0.5)
-        ) / pesoTotalTeorico;
-        focPorcentaje = ((centroGravedadPulg - (longAMOPulg / 2)) / longAMOPulg) * 100;
-      }
-
-      // Diferencia Spine (C23) y Diagnóstico (C24)
-      const diferenciaSpine = spineDinamicoFlecha - spineRequeridoArco;
-      let diagTexto = 'CLAVADO (Óptimo)';
-      let diagCorto = 'CLAVADO';
-      let diagTipo = 'ok';
-
-      if (diferenciaSpine < -65) {
-        diagTexto = 'DURA (Subir punta / potencia)';
-        diagCorto = 'DURA';
-        diagTipo = 'warn';
-      } else if (diferenciaSpine < -25) {
-        diagTexto = 'LIGERAMENTE DURA';
-        diagCorto = 'LIG. DURA';
-        diagTipo = 'warn';
-      } else if (diferenciaSpine > 65) {
-        diagTexto = 'BLANDA (Bajar punta / cortar tubo)';
-        diagCorto = 'BLANDA';
-        diagTipo = 'warn';
-      } else if (diferenciaSpine > 25) {
-        diagTexto = 'LIGERAMENTE BLANDA';
-        diagCorto = 'LIG. BLANDA';
-        diagTipo = 'warn';
-      }
-
-      // 3. Velocidad, Energía Cinética y Retención Aerodinámica
-      // Velocidad FPS (C25) = 170 + ((ARCO!C10 - 40) * 1.8) + ((ARCO!C7 - 28) * 6) + ((ARCO!C9 - 2) * 3) - ((C19 - 400) / 4)
-      const velFPS = 170
-        + ((potRealDedos - 40) * 1.8)
-        + ((arco.aperturaAMO - 28) * 6)
-        + ((arco.factorRendimiento - 2) * 3)
-        - ((pesoEfectivo - 400) / 4);
-
-      const velMS = velFPS * 0.3048; // C26
-      const keFtLbs = (pesoEfectivo * Math.pow(velFPS, 2)) / 450240; // C27
-      const keJulios = keFtLbs * 1.355818; // C28
-
-      // Índice de Retención Aerodinámica (C30) = 1 - ((C4 / C19) * 0.34)
-      const retencionAero = pesoEfectivo > 0 ? (1 - ((flecha.odFlecha / pesoEfectivo) * 0.34)) : 0.99;
-
-      // 4. Cálculo exacto de Point-On (Rasante C34) mediante relajación iterativa convergente
-      // Incluye la longitud visible de la punta que sobresale del tubo (mm -> cm)
-      const longPuntaCm = (flecha.longPuntaVisibleMm || 0) / 10;
-      const baseVisualCm = flecha.longAMOCm + longPuntaCm - flecha.distHorizOjoCulatin;
-      const longEfectivaM = baseVisualCm / 100;
-      const hOjoM = flecha.distVertOjoCulatin / 100;
-      let pointOnM = 0;
-
-      if (longEfectivaM > 0 && hOjoM > 0 && velMS > 0 && retencionAero > 0 && retencionAero < 1) {
-        const k = (Math.pow(velMS, 2) * hOjoM) / (0.5 * 9.81 * longEfectivaM);
-        let d = k;
-        for (let i = 0; i < 12; i++) {
-          d = 0.2 * d + 0.8 * (k * Math.pow(retencionAero, 2 * d));
+    function switchProfileSubTab(subTab) {
+      const list = ['setups', 'arcos', 'flechas'];
+      list.forEach(t => {
+        const panel = document.getElementById(`subpanel-${t}`);
+        const btn = document.getElementById(`subtab-btn-${t}`);
+        if (t === subTab) {
+          panel.classList.remove('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-blue-600 bg-blue-50 text-blue-700 transition';
+        } else {
+          panel.classList.add('hidden');
+          btn.className = 'py-2.5 px-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 border-slate-200 bg-white text-slate-600 hover:bg-slate-50 transition';
         }
-        pointOnM = d;
-      }
-
-      // 5. Función de GAP en cm a cualquier distancia D (metros)
-      const calcularGapCm = (distM) => {
-        if (distM <= 0 || longEfectivaM <= 0 || velMS <= 0) return 0;
-        const lineaMiraCm = distM * (flecha.distVertOjoCulatin / baseVisualCm) * 100;
-        const velMedia = velMS * Math.pow(retencionAero, distM);
-        const tiempoVuelo = distM / velMedia;
-        const caidaGravedadCm = 0.5 * 9.81 * Math.pow(tiempoVuelo, 2) * 100;
-        return (lineaMiraCm - caidaGravedadCm) * -1;
-      };
-
-      const distanciasFijas = [
-        { d: 5, nota: 'Muy cerca' },
-        { d: 10, nota: 'Corta' },
-        { d: 15, nota: 'Media-corta' },
-        { d: 18, nota: 'Sala oficial' },
-        { d: 20, nota: 'Campo' },
-        { d: 25, nota: 'Campo' },
-        { d: 30, nota: '3D / Bosque' },
-        { d: 35, nota: 'Larga' },
-        { d: 40, nota: 'Máxima' }
-      ];
-
-      const tablaGaps = distanciasFijas.map(item => ({
-        dist: item.d,
-        nota: item.nota,
-        gapCm: calcularGapCm(item.d)
-      }));
-
-      const gapVariableCm = calcularGapCm(flecha.distVariable);
-      const gap18Cm = calcularGapCm(18);
-
-      return {
-        potRealDedos,
-        despLateralEje,
-        potEfectivaAjustada,
-        spineRequeridoArco,
-        pesoDelantero,
-        pesoTrasero,
-        longTuboPulg,
-        longAMOPulg,
-        pesoTotalTeorico,
-        pesoEfectivo,
-        spineDinamicoFlecha,
-        focPorcentaje,
-        diferenciaSpine,
-        diagTexto,
-        diagCorto,
-        diagTipo,
-        velFPS,
-        velMS,
-        keFtLbs,
-        keJulios,
-        retencionAero,
-        pointOnM,
-        tablaGaps,
-        gapVariableCm,
-        gap18Cm
-      };
-    }
-
-    // Actualizar toda la interfaz con los resultados calculados
-    function recalcularTodo() {
-      const data = leerFormulario();
-      const res = calcularBalistica(data);
-
-      // Barra superior KPIs
-      document.getElementById('kpi-pointon').textContent = `${fmt(res.pointOnM, 2)} m`;
-      document.getElementById('kpi-gap18').textContent = `${res.gap18Cm > 0 ? '+' : ''}${fmt(res.gap18Cm, 2)} cm`;
-      document.getElementById('kpi-fps').textContent = `${fmt(res.velFPS, 1)} fps`;
-
-      const kpiBadge = document.getElementById('kpi-spine-badge');
-      kpiBadge.textContent = res.diagCorto;
-      kpiBadge.className = res.diagTipo === 'ok'
-        ? 'inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-300'
-        : 'inline-block px-2 py-0.5 rounded-md text-xs font-bold bg-amber-500/20 text-amber-300';
-
-      // Salidas Hoja ARCO
-      document.getElementById('out-pot-dedos').textContent = `${fmt(res.potRealDedos, 2)} lb`;
-      document.getElementById('out-desp-lateral').textContent = `${fmt(res.despLateralEje, 2)} mm`;
-      document.getElementById('out-pot-efectiva').textContent = `${fmt(res.potEfectivaAjustada, 2)} lb`;
-      document.getElementById('out-spine-req').textContent = `${fmt(res.spineRequeridoArco, 2)} ASTM`;
-
-      // Salidas Hoja FLECHAS
-      document.getElementById('out-pesos-extremos').textContent = `${fmt(res.pesoDelantero, 1)} / ${fmt(res.pesoTrasero, 1)} gr`;
-      document.getElementById('out-long-pulg').textContent = `${fmt(res.longTuboPulg, 2)}" / ${fmt(res.longAMOPulg, 2)}"`;
-      document.getElementById('out-peso-total').textContent = `${fmt(res.pesoEfectivo, 2)} gr`;
-      document.getElementById('out-foc').textContent = `${fmt(res.focPorcentaje, 2)} %`;
-
-      // Salidas Pestaña 3: Diagnóstico y Balística
-      const diagBanner = document.getElementById('diagnostico-banner');
-      diagBanner.textContent = res.diagTexto;
-      diagBanner.className = res.diagTipo === 'ok'
-        ? 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border bg-emerald-50 text-emerald-800 border-emerald-300'
-        : 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold border bg-amber-50 text-amber-900 border-amber-300';
-
-      document.getElementById('res-spine-din').textContent = `${fmt(res.spineDinamicoFlecha, 2)}`;
-      document.getElementById('res-dif-spine').textContent = `${res.diferenciaSpine > 0 ? '+' : ''}${fmt(res.diferenciaSpine, 2)}`;
-      document.getElementById('res-vel').textContent = `${fmt(res.velFPS, 2)} fps`;
-      document.getElementById('res-vel-ms').textContent = `${fmt(res.velMS, 2)} m/s`;
-      document.getElementById('res-ke').textContent = `${fmt(res.keFtLbs, 2)} ft-lbs`;
-      document.getElementById('res-ke-j').textContent = `${fmt(res.keJulios, 2)} J`;
-      document.getElementById('res-retencion').textContent = fmt(res.retencionAero, 5);
-      document.getElementById('res-pointon').textContent = `${fmt(res.pointOnM, 2)} m`;
-
-      // Tabla de GAPs
-      const tbody = document.getElementById('gap-table-body');
-      tbody.innerHTML = res.tablaGaps.map(row => {
-        const isSala = row.dist === 18;
-        const sign = row.gapCm > 0 ? '+' : '';
-        const colorVal = row.gapCm < 0 ? 'text-blue-700' : 'text-red-700';
-        return `
-          <tr class="${isSala ? 'bg-amber-50/70 font-semibold' : 'hover:bg-slate-50'}">
-            <td class="py-2 px-3 text-slate-800 font-semibold">${row.dist} m</td>
-            <td class="py-2 px-3 text-right font-extrabold ${colorVal}">${sign}${fmt(row.gapCm, 2)} cm</td>
-            <td class="py-2 px-3 text-right text-[11px] text-slate-500">${row.nota}</td>
-          </tr>
-        `;
-      }).join('');
-
-      const varSign = res.gapVariableCm > 0 ? '+' : '';
-      document.getElementById('gap-var-result').textContent = `${varSign}${fmt(res.gapVariableCm, 2)} cm`;
-
-      // Dibujar gráfico SVG de trayectoria / GAP
-      renderGapChart(res.tablaGaps, res.pointOnM);
-    }
-
-    // Igualar distancia variable al Point-On calculado
-    function igualarDistanciaPointOn() {
-      const res = calcularBalistica(leerFormulario());
-      document.getElementById('gap-var-dist').value = res.pointOnM.toFixed(2);
-      recalcularTodo();
-    }
-
-    // Renderizado SVG de la curva de GAP
-    function renderGapChart(tablaGaps, pointOnM) {
-      const svg = document.getElementById('gap-chart');
-      const W = 520, H = 250;
-      const padL = 48, padR = 20, padT = 20, padB = 34;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
-      const minX = 5, maxX = 40;
-      const allY = tablaGaps.map(p => p.gapCm).concat([0]);
-      let minY = Math.min(...allY);
-      let maxY = Math.max(...allY);
-      const marginY = Math.max(15, (maxY - minY) * 0.12);
-      minY = Math.floor((minY - marginY) / 10) * 10;
-      maxY = Math.ceil((maxY + marginY) / 10) * 10;
-
-      const xScale = d => padL + ((d - minX) / (maxX - minX)) * plotW;
-      const yScale = g => padT + ((maxY - g) / (maxY - minY)) * plotH;
-
-      let gridHtml = '';
-      // Líneas horizontales cada 50 cm
-      const stepY = (maxY - minY) > 250 ? 50 : 25;
-      for (let y = Math.ceil(minY / stepY) * stepY; y <= maxY; y += stepY) {
-        const py = yScale(y);
-        const isZero = y === 0;
-        gridHtml += `
-          <line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}"
-            stroke="${isZero ? '#f59e0b' : '#e2e8f0'}"
-            stroke-width="${isZero ? '2' : '1'}"
-            ${isZero ? 'stroke-dasharray="5,4"' : ''} />
-          <text x="${padL - 6}" y="${py + 4}" text-anchor="end" font-size="10" fill="${isZero ? '#b45309' : '#64748b'}" font-weight="${isZero ? '700' : '500'}">${y}</text>
-        `;
-      }
-
-      // Eje X (distancias)
-      tablaGaps.forEach(p => {
-        const px = xScale(p.dist);
-        gridHtml += `
-          <line x1="${px}" y1="${padT}" x2="${px}" y2="${H - padB}" stroke="#f1f5f9" stroke-width="1" />
-          <text x="${px}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#475569" font-weight="600">${p.dist}m</text>
-        `;
       });
-
-      // Polilínea de la curva
-      const pointsStr = tablaGaps.map(p => `${xScale(p.dist).toFixed(1)},${yScale(p.gapCm).toFixed(1)}`).join(' ');
-
-      // Puntos y etiquetas
-      const dotsHtml = tablaGaps.map(p => {
-        const cx = xScale(p.dist);
-        const cy = yScale(p.gapCm);
-        return `
-          <circle cx="${cx}" cy="${cy}" r="4.2" fill="#2563eb" stroke="#ffffff" stroke-width="1.5" />
-          <text x="${cx}" y="${cy - 8}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${Math.round(p.gapCm)}</text>
-        `;
-      }).join('');
-
-      // Marcador Point-On si cae dentro del rango 5..40m
-      let poHtml = '';
-      if (pointOnM >= minX && pointOnM <= maxX) {
-        const px = xScale(pointOnM);
-        const py = yScale(0);
-        poHtml = `
-          <circle cx="${px}" cy="${py}" r="6" fill="#f59e0b" stroke="#78350f" stroke-width="1.5" />
-          <text x="${px}" y="${py + 16}" text-anchor="middle" font-size="10" font-weight="800" fill="#b45309">PO ${fmt(pointOnM, 1)}m</text>
-        `;
-      }
-
-      svg.innerHTML = `
-        <rect x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="#ffffff" rx="6" />
-        ${gridHtml}
-        <polyline fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${pointsStr}" />
-        ${dotsHtml}
-        ${poHtml}
-      `;
     }
 
-    // =========================================================================
-    // GESTIÓN DE PERFILES EN LOCALSTORAGE + JSON BACKUP
-    // =========================================================================
     function cargarPerfilesStorage() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1461,8 +1223,41 @@
         profiles = JSON.parse(JSON.stringify(DEFAULT_PROFILES));
       }
 
+      // Cargar bibliotecas independientes de Arcos y Flechas (o migrar desde Setups existentes)
+      try {
+        const rawLib = localStorage.getItem(LIBRARY_KEY);
+        if (rawLib) {
+          const lib = JSON.parse(rawLib);
+          bowProfiles = Array.isArray(lib.arcos) && lib.arcos.length > 0 ? lib.arcos : [];
+          arrowProfiles = Array.isArray(lib.flechas) && lib.flechas.length > 0 ? lib.flechas : [];
+          activeBowId = lib.activeBowId || '';
+          activeArrowId = lib.activeArrowId || '';
+        }
+      } catch (e) {
+        bowProfiles = [];
+        arrowProfiles = [];
+      }
+
+      if (bowProfiles.length === 0) {
+        bowProfiles = profiles.map((p, idx) => ({
+          id: `arco-mig-${idx}-${p.id}`,
+          nombre: p.nombre.split('(')[0].trim() || `Arco ${idx + 1}`,
+          data: JSON.parse(JSON.stringify(p.arco))
+        }));
+      }
+      if (arrowProfiles.length === 0) {
+        arrowProfiles = profiles.map((p, idx) => ({
+          id: `flecha-mig-${idx}-${p.id}`,
+          nombre: `Flecha ${p.flecha.spineEstatico} (${p.flecha.pesoPunta}gr) - ${p.nombre.split(' ')[0]}`,
+          data: JSON.parse(JSON.stringify(p.flecha))
+        }));
+      }
+
       const savedActiveId = localStorage.getItem(ACTIVE_ID_KEY);
       activeProfileId = profiles.some(p => p.id === savedActiveId) ? savedActiveId : profiles[0].id;
+      activeBowId = bowProfiles.some(b => b.id === activeBowId) ? activeBowId : bowProfiles[0].id;
+      activeArrowId = arrowProfiles.some(f => f.id === activeArrowId) ? activeArrowId : arrowProfiles[0].id;
+
       aplicarPerfilAlFormulario(activeProfileId);
       renderListaPerfiles();
     }
@@ -1471,10 +1266,47 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(profiles));
         localStorage.setItem(ACTIVE_ID_KEY, activeProfileId);
+        localStorage.setItem(LIBRARY_KEY, JSON.stringify({
+          arcos: bowProfiles,
+          flechas: arrowProfiles,
+          activeBowId,
+          activeArrowId
+        }));
       } catch (e) {
         showToast('No se pudo guardar en memoria local', 'error');
       }
       renderListaPerfiles();
+    }
+
+    function aplicarArcoAlFormulario(arcoData) {
+      document.getElementById('arco-pot-marcada').value = arcoData.potMarcada;
+      document.getElementById('arco-long-ref').value = arcoData.longRefPalas;
+      document.getElementById('arco-long-real').value = arcoData.longArcoReal;
+      document.getElementById('arco-apertura-amo').value = arcoData.aperturaAMO;
+      document.getElementById('arco-cuerda-apoyo').value = arcoData.distCuerdaApoyo;
+      document.getElementById('arco-factor-rend').value = arcoData.factorRendimiento;
+      document.getElementById('arco-coef-boton').value = arcoData.coefBoton ?? 0;
+      document.getElementById('arco-boton-preset').value = arcoData.presetBoton ?? '0';
+      document.getElementById('uukha-preset').value = arcoData.presetPalas || 'custom';
+      document.getElementById('silenciadores-check').checked = !!arcoData.silenciadores;
+    }
+
+    function aplicarFlechaAlFormulario(flechaData) {
+      document.getElementById('fl-spine').value = flechaData.spineEstatico;
+      document.getElementById('fl-od').value = flechaData.odFlecha;
+      document.getElementById('fl-long-tubo').value = flechaData.longTuboCm;
+      document.getElementById('fl-long-amo').value = flechaData.longAMOCm;
+      document.getElementById('fl-gpi').value = flechaData.gpi;
+      document.getElementById('fl-insert').value = flechaData.pesoInsert;
+      document.getElementById('fl-punta').value = flechaData.pesoPunta;
+      document.getElementById('fl-pin').value = flechaData.pesoPin;
+      document.getElementById('fl-culatin').value = flechaData.pesoCulatin;
+      document.getElementById('fl-plumas').value = flechaData.pesoPlumas;
+      document.getElementById('fl-peso-real').value = flechaData.pesoRealManual ?? '';
+      document.getElementById('fl-ojo-vert').value = flechaData.distVertOjoCulatin;
+      document.getElementById('fl-ojo-horiz').value = flechaData.distHorizOjoCulatin;
+      document.getElementById('fl-punta-visible').value = flechaData.longPuntaVisibleMm ?? 0;
+      document.getElementById('gap-var-dist').value = flechaData.distVariable ?? 18;
     }
 
     function aplicarPerfilAlFormulario(id) {
@@ -1486,37 +1318,116 @@
       document.getElementById('active-profile-subtitle').textContent = prof.nombre;
       document.getElementById('print-profile-name').textContent = `Equipo: ${prof.nombre}`;
 
-      // Arco
-      document.getElementById('arco-pot-marcada').value = prof.arco.potMarcada;
-      document.getElementById('arco-long-ref').value = prof.arco.longRefPalas;
-      document.getElementById('arco-long-real').value = prof.arco.longArcoReal;
-      document.getElementById('arco-apertura-amo').value = prof.arco.aperturaAMO;
-      document.getElementById('arco-cuerda-apoyo').value = prof.arco.distCuerdaApoyo;
-      document.getElementById('arco-factor-rend').value = prof.arco.factorRendimiento;
-      document.getElementById('arco-coef-boton').value = prof.arco.coefBoton ?? 0;
-      document.getElementById('arco-boton-preset').value = prof.arco.presetBoton ?? '0';
-      document.getElementById('uukha-preset').value = prof.arco.presetPalas || 'custom';
-      document.getElementById('silenciadores-check').checked = !!prof.arco.silenciadores;
+      aplicarArcoAlFormulario(prof.arco);
+      aplicarFlechaAlFormulario(prof.flecha);
 
-      // Flecha
-      document.getElementById('fl-spine').value = prof.flecha.spineEstatico;
-      document.getElementById('fl-od').value = prof.flecha.odFlecha;
-      document.getElementById('fl-long-tubo').value = prof.flecha.longTuboCm;
-      document.getElementById('fl-long-amo').value = prof.flecha.longAMOCm;
-      document.getElementById('fl-gpi').value = prof.flecha.gpi;
-      document.getElementById('fl-insert').value = prof.flecha.pesoInsert;
-      document.getElementById('fl-punta').value = prof.flecha.pesoPunta;
-      document.getElementById('fl-pin').value = prof.flecha.pesoPin;
-      document.getElementById('fl-culatin').value = prof.flecha.pesoCulatin;
-      document.getElementById('fl-plumas').value = prof.flecha.pesoPlumas;
-      document.getElementById('fl-peso-real').value = prof.flecha.pesoRealManual ?? '';
-      document.getElementById('fl-ojo-vert').value = prof.flecha.distVertOjoCulatin;
-      document.getElementById('fl-ojo-horiz').value = prof.flecha.distHorizOjoCulatin;
-      document.getElementById('fl-punta-visible').value = prof.flecha.longPuntaVisibleMm ?? 0;
-      document.getElementById('gap-var-dist').value = prof.flecha.distVariable ?? 18;
+      const bAct = bowProfiles.find(b => b.id === activeBowId);
+      const fAct = arrowProfiles.find(f => f.id === activeArrowId);
+      if (bAct) document.getElementById('bow-name-input').value = bAct.nombre;
+      if (fAct) document.getElementById('arrow-name-input').value = fAct.nombre;
 
       guardarPerfilesStorage();
       recalcularTodo();
+    }
+
+    function cargarArco(id) {
+      const b = bowProfiles.find(x => x.id === id);
+      if (!b) return;
+      activeBowId = b.id;
+      document.getElementById('bow-name-input').value = b.nombre;
+      aplicarArcoAlFormulario(b.data);
+      const fAct = arrowProfiles.find(x => x.id === activeArrowId);
+      const subtitle = `${b.nombre} + ${fAct ? fAct.nombre : 'Flecha actual'}`;
+      document.getElementById('active-profile-subtitle').textContent = subtitle;
+      document.getElementById('print-profile-name').textContent = `Equipo: ${subtitle}`;
+      guardarPerfilesStorage();
+      recalcularTodo();
+      showToast(`Arco cargado: ${b.nombre}`, 'success');
+    }
+
+    function guardarArco(crearNuevo) {
+      const nombre = document.getElementById('bow-name-input').value.trim() || 'Arco sin nombre';
+      const currentArco = leerFormulario().arco;
+      if (crearNuevo) {
+        const newId = 'arco-' + Date.now();
+        bowProfiles.push({ id: newId, nombre, data: currentArco });
+        activeBowId = newId;
+        showToast('Nuevo arco guardado en biblioteca', 'success');
+      } else {
+        const idx = bowProfiles.findIndex(b => b.id === activeBowId);
+        if (idx >= 0) {
+          bowProfiles[idx] = { ...bowProfiles[idx], nombre, data: currentArco };
+          showToast('Arco actualizado', 'success');
+        }
+      }
+      guardarPerfilesStorage();
+    }
+
+    function eliminarArco(id) {
+      if (bowProfiles.length <= 1) {
+        showToast('Debe quedar al menos un arco en la biblioteca', 'error');
+        return;
+      }
+      const target = bowProfiles.find(b => b.id === id);
+      askConfirm('Eliminar arco', `¿Seguro que quieres borrar "${target?.nombre || 'este arco'}"?`, () => {
+        bowProfiles = bowProfiles.filter(b => b.id !== id);
+        if (activeBowId === id) {
+          activeBowId = bowProfiles[0].id;
+          document.getElementById('bow-name-input').value = bowProfiles[0].nombre;
+        }
+        guardarPerfilesStorage();
+        showToast('Arco eliminado', 'info');
+      });
+    }
+
+    function cargarFlecha(id) {
+      const f = arrowProfiles.find(x => x.id === id);
+      if (!f) return;
+      activeArrowId = f.id;
+      document.getElementById('arrow-name-input').value = f.nombre;
+      aplicarFlechaAlFormulario(f.data);
+      const bAct = bowProfiles.find(x => x.id === activeBowId);
+      const subtitle = `${bAct ? bAct.nombre : 'Arco actual'} + ${f.nombre}`;
+      document.getElementById('active-profile-subtitle').textContent = subtitle;
+      document.getElementById('print-profile-name').textContent = `Equipo: ${subtitle}`;
+      guardarPerfilesStorage();
+      recalcularTodo();
+      showToast(`Flecha cargada: ${f.nombre}`, 'success');
+    }
+
+    function guardarFlecha(crearNuevo) {
+      const nombre = document.getElementById('arrow-name-input').value.trim() || 'Flecha sin nombre';
+      const currentFlecha = leerFormulario().flecha;
+      if (crearNuevo) {
+        const newId = 'flecha-' + Date.now();
+        arrowProfiles.push({ id: newId, nombre, data: currentFlecha });
+        activeArrowId = newId;
+        showToast('Nueva flecha guardada en biblioteca', 'success');
+      } else {
+        const idx = arrowProfiles.findIndex(f => f.id === activeArrowId);
+        if (idx >= 0) {
+          arrowProfiles[idx] = { ...arrowProfiles[idx], nombre, data: currentFlecha };
+          showToast('Flecha actualizada', 'success');
+        }
+      }
+      guardarPerfilesStorage();
+    }
+
+    function eliminarFlecha(id) {
+      if (arrowProfiles.length <= 1) {
+        showToast('Debe quedar al menos una flecha en la biblioteca', 'error');
+        return;
+      }
+      const target = arrowProfiles.find(f => f.id === id);
+      askConfirm('Eliminar flecha', `¿Seguro que quieres borrar "${target?.nombre || 'esta flecha'}"?`, () => {
+        arrowProfiles = arrowProfiles.filter(f => f.id !== id);
+        if (activeArrowId === id) {
+          activeArrowId = arrowProfiles[0].id;
+          document.getElementById('arrow-name-input').value = arrowProfiles[0].nombre;
+        }
+        guardarPerfilesStorage();
+        showToast('Flecha eliminada', 'info');
+      });
     }
 
     function guardarActualizarPerfil(crearNuevo) {
@@ -1571,6 +1482,11 @@
 
     function renderListaPerfiles() {
       document.getElementById('profiles-count').textContent = profiles.length;
+      document.getElementById('count-setups').textContent = profiles.length;
+      document.getElementById('count-arcos').textContent = bowProfiles.length;
+      document.getElementById('count-flechas').textContent = arrowProfiles.length;
+
+      // 1. Render Setups
       const container = document.getElementById('profiles-list');
       container.innerHTML = profiles.map(p => {
         const isActive = p.id === activeProfileId;
@@ -1592,11 +1508,63 @@
             </div>
             ${!isActive ? `
               <button onclick="aplicarPerfilAlFormulario('${p.id}'); switchTab('resultados');" class="w-full py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
-                Cargar este equipo
+                Cargar este setup
               </button>
             ` : `
-              <div class="text-center py-1.5 text-xs font-bold text-blue-700">Equipo seleccionado actualmente</div>
+              <div class="text-center py-1.5 text-xs font-bold text-blue-700">Setup seleccionado actualmente</div>
             `}
+          </div>
+        `;
+      }).join('');
+
+      // 2. Render Arcos
+      const arcosContainer = document.getElementById('arcos-list');
+      arcosContainer.innerHTML = bowProfiles.map(b => {
+        const isActive = b.id === activeBowId;
+        return `
+          <div class="p-4 rounded-2xl border-2 transition ${isActive ? 'border-blue-600 bg-blue-50/40' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase mb-1 ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${isActive ? 'Arco en uso' : 'Biblioteca'}
+                </span>
+                <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${b.nombre}</h4>
+              </div>
+              <button onclick="eliminarArco('${b.id}')" title="Eliminar" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition">✕</button>
+            </div>
+            <div class="text-xs text-slate-600 space-y-0.5 mb-3">
+              <p>Palas: <strong>${b.data.potMarcada} lb</strong> (${b.data.longArcoReal}") • Apertura: <strong>${b.data.aperturaAMO}"</strong></p>
+              <p>Factor rend.: <strong>${b.data.factorRendimiento}</strong> • Apoyo: <strong>${b.data.distCuerdaApoyo} mm</strong></p>
+            </div>
+            <button onclick="cargarArco('${b.id}')" class="w-full py-2 rounded-xl ${isActive ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-900 hover:bg-slate-800'} text-white text-xs font-bold transition">
+              ${isActive ? 'Recargar este arco' : 'Usar este arco'}
+            </button>
+          </div>
+        `;
+      }).join('');
+
+      // 3. Render Flechas
+      const flechasContainer = document.getElementById('flechas-list');
+      flechasContainer.innerHTML = arrowProfiles.map(f => {
+        const isActive = f.id === activeArrowId;
+        return `
+          <div class="p-4 rounded-2xl border-2 transition ${isActive ? 'border-amber-500 bg-amber-50/40' : 'border-slate-200 bg-white hover:border-slate-300'}">
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <div>
+                <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold uppercase mb-1 ${isActive ? 'bg-amber-600 text-white' : 'bg-slate-200 text-slate-700'}">
+                  ${isActive ? 'Flecha en uso' : 'Biblioteca'}
+                </span>
+                <h4 class="text-sm font-extrabold text-slate-900 leading-snug">${f.nombre}</h4>
+              </div>
+              <button onclick="eliminarFlecha('${f.id}')" title="Eliminar" class="p-1.5 text-slate-400 hover:text-red-600 rounded-lg transition">✕</button>
+            </div>
+            <div class="text-xs text-slate-600 space-y-0.5 mb-3">
+              <p>Spine <strong>${f.data.spineEstatico}</strong> • OD <strong>${f.data.odFlecha} mm</strong> • GPI <strong>${f.data.gpi}</strong></p>
+              <p>AMO <strong>${f.data.longAMOCm} cm</strong> • Punta <strong>${f.data.pesoPunta} gr</strong> + Insert <strong>${f.data.pesoInsert} gr</strong></p>
+            </div>
+            <button onclick="cargarFlecha('${f.id}')" class="w-full py-2 rounded-xl ${isActive ? 'bg-amber-600 hover:bg-amber-700' : 'bg-slate-900 hover:bg-slate-800'} text-white text-xs font-bold transition">
+              ${isActive ? 'Recargar esta flecha' : 'Usar esta flecha'}
+            </button>
           </div>
         `;
       }).join('');
@@ -1604,14 +1572,20 @@
 
     // Exportar / Importar Backup JSON
     function exportarJSON() {
-      const blob = new Blob([JSON.stringify(profiles, null, 2)], { type: 'application/json' });
+      const payload = {
+        version: 2,
+        setups: profiles,
+        arcos: bowProfiles,
+        flechas: arrowProfiles
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `balistica_recurvo_perfiles_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `balistica_recurvo_biblioteca_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('Copia JSON descargada', 'success');
+      showToast('Copia JSON completa descargada', 'success');
     }
 
     function importarJSON(event) {
@@ -1621,11 +1595,20 @@
       reader.onload = e => {
         try {
           const imported = JSON.parse(e.target.result);
-          if (Array.isArray(imported) && imported.length > 0 && imported[0].arco && imported[0].flecha) {
+          if (imported && imported.version === 2 && Array.isArray(imported.setups)) {
+            profiles = imported.setups;
+            bowProfiles = Array.isArray(imported.arcos) ? imported.arcos : [];
+            arrowProfiles = Array.isArray(imported.flechas) ? imported.flechas : [];
+            activeProfileId = profiles[0].id;
+            activeBowId = bowProfiles[0]?.id || '';
+            activeArrowId = arrowProfiles[0]?.id || '';
+            aplicarPerfilAlFormulario(activeProfileId);
+            showToast('Biblioteca completa importada correctamente', 'success');
+          } else if (Array.isArray(imported) && imported.length > 0 && imported[0].arco && imported[0].flecha) {
             profiles = imported;
             activeProfileId = profiles[0].id;
             aplicarPerfilAlFormulario(activeProfileId);
-            showToast(`${profiles.length} perfiles importados`, 'success');
+            showToast(`${profiles.length} setups antiguos importados`, 'success');
           } else {
             showToast('El archivo JSON no tiene un formato válido', 'error');
           }
