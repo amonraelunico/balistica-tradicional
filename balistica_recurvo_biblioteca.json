@@ -1,0 +1,278 @@
+{
+  "version": 2,
+  "setups": [
+    {
+      "id": "ramon-legacy-600",
+      "nombre": "Ramón - Spiderbows Condor + Uukha Sx50 (Legacy 5mm 600)",
+      "arco": {
+        "potMarcada": 30,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 28.5,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 2.7,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "2.7",
+        "silenciadores": false
+      },
+      "flecha": {
+        "spineEstatico": 600,
+        "odFlecha": 6.5,
+        "longTuboCm": 72.1,
+        "longAMOCm": 73.2,
+        "gpi": 7,
+        "pesoInsert": 16,
+        "pesoPunta": 100,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    },
+    {
+      "id": "carmen-avance-810",
+      "nombre": "Carmen - Spiderbows Yin Yang + Uukha Alpha (Avance 810)",
+      "arco": {
+        "potMarcada": 24,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 27,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 3.5,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "3.5",
+        "silenciadores": false
+      },
+      "flecha": {
+        "spineEstatico": 810,
+        "odFlecha": 5.46,
+        "longTuboCm": 72,
+        "longAMOCm": 73.2,
+        "gpi": 5.5,
+        "pesoInsert": 0,
+        "pesoPunta": 90,
+        "pesoPin": 7,
+        "pesoCulatin": 4,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 26.49
+      }
+    },
+    {
+      "id": "perfil-1797518542054",
+      "nombre": "Carmen - Spiderbows Yin Yang + Uukha Alpha (LEGACY 600 5mm)",
+      "arco": {
+        "potMarcada": 24,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 27,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 3.5,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "3.5",
+        "silenciadores": false
+      },
+      "flecha": {
+        "spineEstatico": 600,
+        "odFlecha": 6.5,
+        "longTuboCm": 76.1,
+        "longAMOCm": 77.2,
+        "gpi": 7,
+        "pesoInsert": 16,
+        "pesoPunta": 120,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    },
+    {
+      "id": "perfil-1797519319990",
+      "nombre": "Carmen - Spiderbows Yin Yang + Uukha Alpha (LEGACY 600 6,5mm)",
+      "arco": {
+        "potMarcada": 24,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 27,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 3.5,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "3.5",
+        "silenciadores": false
+      },
+      "flecha": {
+        "spineEstatico": 600,
+        "odFlecha": 7.39,
+        "longTuboCm": 76.1,
+        "longAMOCm": 77.2,
+        "gpi": 7.5,
+        "pesoInsert": 23,
+        "pesoPunta": 120,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 30,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    }
+  ],
+  "arcos": [
+    {
+      "id": "arco-mig-0-ramon-legacy-600",
+      "nombre": "Ramón - Spiderbows Condor + Uukha Sx50",
+      "data": {
+        "potMarcada": 30,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 28.5,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 2.7,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "2.7",
+        "silenciadores": false
+      }
+    },
+    {
+      "id": "arco-mig-1-carmen-avance-810",
+      "nombre": "Carmen - Spiderbows Yin Yang + Uukha Alpha",
+      "data": {
+        "potMarcada": 24,
+        "longRefPalas": 70,
+        "longArcoReal": 68,
+        "aperturaAMO": 27,
+        "distCuerdaApoyo": 0,
+        "factorRendimiento": 3.5,
+        "coefBoton": -1.25,
+        "presetBoton": "-1.25",
+        "presetPalas": "3.5",
+        "silenciadores": false
+      }
+    }
+  ],
+  "flechas": [
+    {
+      "id": "flecha-mig-0-ramon-legacy-600",
+      "nombre": "LEGACY 5mm 600 (90gr) - Ramón",
+      "data": {
+        "spineEstatico": 600,
+        "odFlecha": 6.5,
+        "longTuboCm": 74.1,
+        "longAMOCm": 75.2,
+        "gpi": 7,
+        "pesoInsert": 16,
+        "pesoPunta": 90,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    },
+    {
+      "id": "flecha-mig-1-carmen-avance-810",
+      "nombre": "ADVANCE 810 (100gr) - Carmen",
+      "data": {
+        "spineEstatico": 810,
+        "odFlecha": 5.46,
+        "longTuboCm": 73,
+        "longAMOCm": 74.2,
+        "gpi": 5.5,
+        "pesoInsert": 23,
+        "pesoPunta": 100,
+        "pesoPin": 0,
+        "pesoCulatin": 8,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 26.49
+      }
+    },
+    {
+      "id": "flecha-1797518665237",
+      "nombre": "LEGACY 5mm 600 (120gr) - Carmen",
+      "data": {
+        "spineEstatico": 600,
+        "odFlecha": 6.5,
+        "longTuboCm": 76.1,
+        "longAMOCm": 77.2,
+        "gpi": 7,
+        "pesoInsert": 16,
+        "pesoPunta": 120,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 22.5,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    },
+    {
+      "id": "flecha-1797518992518",
+      "nombre": "LEGACY 6,5mm 600 (90gr) - Ramón",
+      "data": {
+        "spineEstatico": 600,
+        "odFlecha": 7.39,
+        "longTuboCm": 74.1,
+        "longAMOCm": 75.2,
+        "gpi": 7.5,
+        "pesoInsert": 23,
+        "pesoPunta": 90,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 30,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    },
+    {
+      "id": "flecha-1797519248821",
+      "nombre": "LEGACY 6,5mm 600 (120gr) - Carmen",
+      "data": {
+        "spineEstatico": 600,
+        "odFlecha": 7.39,
+        "longTuboCm": 76.1,
+        "longAMOCm": 77.2,
+        "gpi": 7.5,
+        "pesoInsert": 23,
+        "pesoPunta": 120,
+        "pesoPin": 9,
+        "pesoCulatin": 4,
+        "pesoPlumas": 30,
+        "pesoRealManual": "",
+        "distVertOjoCulatin": 5.5,
+        "distHorizOjoCulatin": 0,
+        "longPuntaVisibleMm": 0,
+        "distVariable": 28
+      }
+    }
+  ]
+}
